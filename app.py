@@ -299,17 +299,6 @@ TEXTBOOK DATA
                 temperature=ai_temp 
             )
             
-            # Build the message history to send to Groq
-            messages_for_llm = [{"role": "system", "content": system_prompt}]
-            for m in st.session_state.messages:
-                messages_for_llm.append({"role": m["role"], "content": m["content"]})
-            # -----------------------------------
-            
-            completion = client.chat.completions.create(
-                model="llama-3.1-8b-instant",
-                messages=messages_for_llm,
-                temperature=ai_temp 
-            )
             
             bot_response = completion.choices[0].message.content
             st.markdown(bot_response)
